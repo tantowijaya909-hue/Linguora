@@ -12,19 +12,22 @@ export async function createSupabaseServerClient() {
 
   return createServerClient(url, anonKey, {
     cookies: {
-      getAll() {
-        return cookieStore.getAll();
-      },
-      setAll(cookiesToSet) {
-        try {
-          cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options),
-          );
-        } catch {
-          // Server Components cannot always mutate cookies. Middleware/proxy
-          // should refresh auth cookies when the auth flow is implemented.
-        }
-      },
-    },
-  });
-}
+  getAll() {
+    return cookieStore.getAll();
+  },
+  setAll(
+    cookiesToSet: {
+      name: string;
+      value: string;
+      options: CookieOptions;
+    }[]
+  ) {
+    try {
+      cookiesToSet.forEach(({ name, value, options }) =>
+        cookieStore.set(name, value, options)
+      );
+    } catch {
+      // Cookie updates may not be available in Server Components.
+    }
+  },
+},
