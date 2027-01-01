@@ -1,3 +1,4 @@
+import Link from "next/link";
 const labs = [
   { name: "Reading Lab", detail: "Membaca, memahami, menafsirkan, dan menghubungkan gagasan." },
   { name: "Listening Lab", detail: "Melatih pemahaman makna, detail, inferensi, dan konteks ujaran." },
@@ -9,7 +10,7 @@ export default function HomePage() {
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
       <header className="mb-16 flex items-center justify-between">
-        <a href="/" className="text-xl font-bold tracking-[0.2em]">LINGUORA</a>
+        <Link href="/" className="text-xl font-bold tracking-[0.2em]">LINGUORA</Link>
         <span className="rounded-full border border-[var(--line)] bg-white px-4 py-2 text-sm text-[var(--muted)]">
           Early foundation · v0.1.0
         </span>
