@@ -28,7 +28,9 @@ export default async function DashboardPage() {
         Bahasa utama: <strong>{names[primary?.language_code ?? ""] ?? "-"}</strong>{" "}
         <Link className="underline" href="/bahasa">Ubah</Link>
       </p>
-      <p className="mt-6 text-[var(--muted)]">Writing Lab sedang disiapkan (tahap 2).</p>
+      <Link href="/menulis" className="mt-8 inline-block rounded-lg bg-[#183b35] px-6 py-3 text-white">
+        Buka Writing Lab
+      </Link>
     </main>
   );
 }
