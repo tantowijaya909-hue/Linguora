@@ -11,9 +11,12 @@ export default function HomePage() {
     <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
       <header className="mb-16 flex items-center justify-between">
         <Link href="/" className="text-xl font-bold tracking-[0.2em]">LINGUORA</Link>
-        <span className="rounded-full border border-[var(--line)] bg-white px-4 py-2 text-sm text-[var(--muted)]">
-          Early foundation · v0.1.0
-        </span>
+        <nav className="flex items-center gap-4 text-sm">
+          <Link href="/masuk">Masuk</Link>
+          <Link href="/daftar" className="rounded-full bg-[#183b35] px-4 py-2 text-white">
+            Daftar
+          </Link>
+        </nav>
       </header>
 
       <section className="max-w-3xl">
